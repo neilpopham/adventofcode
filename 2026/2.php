@@ -4,7 +4,7 @@ require 'libs/aoc.php';
 
 $input = new AdventOfCode\AdventOfCode()->input(2);
 
-$data = $input->after('str_split');
+$data = $input->apply('str_split');
 
 function parse(array $program): int
 {

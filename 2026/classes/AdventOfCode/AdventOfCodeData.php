@@ -77,4 +77,17 @@ class AdventOfCodeData
             )
         );
     }
+
+    /**
+     * Returns the result of the raw data passed to a given function.
+     *
+     * @param  string  $function The function to apply.
+     * @param  boolean $trim     Whether to trim the raw text.
+     * @return mixed             The result of the function.
+     *
+     */
+    public function after(string $function, bool $trim = true): mixed
+    {
+        return $function($this->raw($trim));
+    }
 }

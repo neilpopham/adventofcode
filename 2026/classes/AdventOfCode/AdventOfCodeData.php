@@ -86,7 +86,7 @@ class AdventOfCodeData
      * @return mixed             The result of the function.
      *
      */
-    public function after(string $function, bool $trim = true): mixed
+    public function apply(string $function, bool $trim = true): mixed
     {
         return $function($this->raw($trim));
     }

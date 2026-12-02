@@ -4,13 +4,11 @@ require 'libs/aoc.php';
 
 $input = new AdventOfCode\AdventOfCode()->input(2);
 
-$data = str_split($input->raw());
-
-define ('PATH', 'roygbv');
+$data = $input->after('str_split');
 
 function parse(array $program): int
 {
-    $position = array_flip(str_split(PATH));
+    $position = array_flip(str_split('roygbv'));
     $total = 0;
     $current = 0;
     foreach ($program as $next) {
@@ -23,10 +21,10 @@ function parse(array $program): int
 
 print parse($data) . "\n";
 
-$position = array_flip(str_split(substr(PATH, 1) . substr(PATH, 0, 1)));
+$position = array_flip(str_split('oygbvr'));
 usort(
     $data,
-    function ($a, $b) use ($position)
+    function (string $a, string $b) use ($position): int
     {
         return $position[$b] <=> $position[$a];
     }

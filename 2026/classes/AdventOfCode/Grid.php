@@ -47,6 +47,18 @@ class Grid
         $this->width = count(reset($this->cells));
     }
 
+    public function w(): int
+    {
+        $this->dimensions();
+        return $this->width;
+    }
+
+    public function h(): int
+    {
+        $this->dimensions();
+        return $this->height;
+    }
+
     public function row(int $row = 0, bool $string = false): array
     {
         return $string ? implode('', $this->cells[$row]) : $this->cells[$row];
